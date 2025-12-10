@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio | Desarrollador Web</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --color-principal: #FF9AA2;
+            --color-secundario: #B5EAD7;
+            --color-fondo: #F7F7F7;
+            --color-texto: #333333;
+            --color-texto-secundario: #6c757d;
+            --sombra-card: 0 4px 15px rgba(0, 0, 0, 0.08);
+            --borde-radio: 8px;
+        }
+
+        body {
+            font-family: 'Poppins', 'Arial', sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--color-principal);
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        header p {
+            font-size: 1.3em;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        section {
+            margin-bottom: 80px;
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--color-texto);
+            font-size: 2.2em;
+            font-weight: 600;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--color-principal);
+            border-radius: 2px;
+        }
+
+        .profile-card {
+            background-color: white;
+            padding: 40px;
+            border-radius: var(--borde-radio);
+            box-shadow: var(--sombra-card);
+            transition: all 0.3s;
+        }
+
+        .profile-card:hover {
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .profile-card p {
+            text-align: justify;
+            margin-top: 15px;
+            font-size: 1.05em;
+            color: var(--color-texto);
+        }
+
+        /* --- LOGOS DE HABILIDADES ADAPTADOS --- */
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            padding: 20px 0;
+        }
+
+        .skill-logo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            width: 120px;
+            transition: transform 0.3s;
+        }
+
+        .skill-logo:hover {
+            transform: translateY(-8px);
+        }
+
+        .skill-logo img {
+            width: 70px;
+            height: 70px;
+            object-fit: contain;
+            margin-bottom: 10px;
+        }
+
+        .skill-logo span {
+            font-weight: 600;
+            color: var(--color-texto);
+        }
+        /* -------------------------------------- */
+
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+        }
+
+        .project-card {
+            background-color: white;
+            border-radius: var(--borde-radio);
+            box-shadow: var(--sombra-card);
+            transition: transform 0.3s, box-shadow 0.3s;
+            overflow: hidden;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .project-content {
+            padding: 25px 30px;
+        }
+
+        .project-card h3 {
+            color: var(--color-principal);
+            margin-top: 0;
+            font-size: 1.5em;
+            font-weight: 600;
+        }
+
+        .project-card .project-tech {
+            display: block;
+            font-style: italic;
+            color: var(--color-texto-secundario);
+            margin-top: 10px;
+            font-size: 0.9em;
+        }
+
+        .project-card .btn-link {
+            display: inline-block;
+            background-color: var(--color-principal);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 4px;
+            text-decoration: none;
+            margin-top: 15px;
+            font-weight: 600;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .project-card .btn-link:hover {
+            background-color: #E07A7F;
+            transform: translateY(-1px);
+        }
+
+        footer {
+            background-color: #343a40;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+            font-size: 0.9em;
+        }
+
+        footer p {
+            margin: 5px 0;
+        }
+
+        footer a {
+            color: var(--color-secundario);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 2.2em;
+            }
+            header p {
+                font-size: 1.1em;
+            }
+            .container {
+                width: 100%;
+                padding: 0 15px;
+            }
+            h2 {
+                font-size: 1.8em;
+            }
+            .project-card img {
+                height: 150px;
+            }
+            .project-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Desarrollador Web Junior</h1>
+        <p>Creando soluciones digitales modernas</p>
+    </header>
+
+    <div class="container">
+
+        <section id="sobre-mi">
+            <h2>Acerca de Mí</h2>
+            <div class="profile-card">
+                <p>
+                    Soy una estudiante apasionada por el desarrollo web con enfoque en la creación de aplicaciones dinámicas y funcionales. Busco constantemente oportunidades para aplicar mis conocimientos de programación y diseño. Creo firmemente que la mejora continua y el aprendizaje de los errores son clave para el crecimiento profesional.
+                </p>
+                <p>
+                    Mi objetivo es convertirme en una desarrolladora Full-Stack competente, colaborando en proyectos que resuelvan problemas reales y que ofrezcan experiencias de usuario intuitivas. Soy responsable, dedicada y aplico una metodología meticulosa y cuidadosa en cada tarea para asegurar la entrega de resultados de alta calidad.
+                </p>
+            </div>
+        </section>
+
+        <section id="habilidades">
+            <h2>Habilidades Técnicas</h2>
+            <div class="skills-grid">
+                <div class="skill-logo">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRp_hKz9fMTJdO-6lXrQKfstv5cLYgk-vqqDg&s" alt="HTML5 Logo">
+                    <span>HTML5</span>
+                </div>
+                <div class="skill-logo">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/CSS3_logo_and_wordmark.svg/1452px-CSS3_logo_and_wordmark.svg.png" alt="CSS3 Logo">
+                    <span>CSS3</span>
+                </div>
+                <div class="skill-logo">
+                    <img src="data:image/png;base64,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" alt="JavaScript Logo">
+                    <span>JavaScript</span>
+                </div>
+                <div class="skill-logo">
+                    <img src="https://www.reanimasoluciones.com/images/lenguaje-dart-flutter.jpg" alt="Dart/Flutter Logo">
+                    <span>Dart / Flutter</span>
+                </div>
+                <div class="skill-logo">
+                    <img src="data:image/jpeg;base64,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" alt="Python/PHP Logo">
+                    <span>Python / PHP</span>
+                </div>
+                <div class="skill-logo">
+                    <img src="https://miro.medium.com/1*mtsk3fQ_BRemFidhkel3dA.png" alt="Git/GitHub Logo">
+                    <span>Git & GitHub</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="proyectos">
+            <h2>Proyectos Destacados</h2>
+            <div class="projects-grid">
+                
+                <div class="project-card">
+                    <img src="orden de venta.png" alt="Vista previa del proyecto de Orden de Venta">
+                    <div class="project-content">
+                        <h3>Orden de Venta Dinámica (Unidad 1)</h3>
+                        <p>Aplicación Front-End que simula un punto de venta. Implementa la lógica de negocio para la gestión de productos, modificación de unidades y cálculo automático de Subtotal, IVA (16%) y Total Final.</p>
+                        <span class="project-tech">Tecnologías: HTML5, CSS3, JavaScript (DOM Manipulation).</span>
+                        <a href="https://yandisolis.github.io/orden-de-venta-app/" target="_blank" class="btn-link">Ver Demo</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <img src="periodico.png" alt="Vista previa del Periódico Victoriano">
+                    <div class="project-content">
+                        <h3>Nani Informa: Maquetación Victoriana (Unidad 2)</h3>
+                        <p>Diseño de un periódico digital al estilo Steampunk/Victoriano. Demuestra habilidades avanzadas en diseño web, tipografía y estructura semántica centrada únicamente en HTML y CSS.</p>
+                        <span class="project-tech">Tecnologías: HTML Semántico, CSS Avanzado (Flexbox/Grid), Tipografía personalizada.</span>
+                        <a href="https://yandisolis.github.io/periodico-victoriano/" target="_blank" class="btn-link">Ver Demo</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <img src="casino.jpg" alt="Vista previa del Casino de Luigi">
+                    <div class="project-content">
+                        <h3>Simulador de Casino de Luigi Interactivo (Unidad 3)</h3>
+                        <p>Juego/simulador que permite al usuario interactuar con una máquina de casino. Enfocado en la lógica de juego, generación de números aleatorios y la gestión de puntuaciones y reglas de apuesta.</p>
+                        <span class="project-tech">Tecnologías: HTML5, JavaScript (Lógica de Juego, Randomizers).</span>
+                        <a href="https://yandisolis.github.io/casino-luigi-game/" target="_blank" class="btn-link">Ver Demo</a>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <img src="p2p.png" alt="Vista previa del Editor P2P">
+                    <div class="project-content">
+                        <h3>Editor de Código P2P (Unidad 4)</h3>
+                        <p>Aplicación web que simula la edición de código colaborativa. Demuestra el manejo de comunicación asíncrona y lógica compleja en el lado del cliente (Peer-to-Peer).</p>
+                        <span class="project-tech">Tecnologías: JavaScript Avanzado, Librería P2P (PeerJS), Manejo Asíncrono.</span>
+                        <a href="https://yandisolis.github.io/p2p-editor-simultaneo/" target="_blank" class="btn-link">Ver Demo</a>
+                    </div>
+                </div>
+                
+            </div>
+        </section>
+
+    </div>
+    
+    <footer>
+        <p>© 2025 Desarrollador Web Junior. Todos los derechos reservados.</p>
+        <p>Contacto: <a href="mailto:yandimeli52@gmail.com">yandimeli52@gmail.com</a> | LinkedIn: <a href="[TU ENLACE DE LINKEDIN]" target="_blank">Perfil</a></p>
+    </footer>
+
+</body>
+</html>
